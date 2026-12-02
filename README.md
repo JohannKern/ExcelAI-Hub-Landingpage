@@ -83,6 +83,7 @@ npx serve .
 | Texte, Abschnitte, Reihenfolge | `index.html` |
 | Farben, Abstände, Typografie | `assets/css/styles.css` – Variablen am Anfang unter `:root` |
 | Kontakt-E-Mail-Adresse | `assets/js/config.js` → `contactEmail` |
+| Auswahlliste im Anfrageformular | `index.html` → `select#topic` (Optionen ergänzen/ändern) |
 | Impressum & Datenschutz | Django-Admin (PostgreSQL) – siehe unten; die HTML-Dateien enthalten nur die statische Ersatzfassung |
 | Beispieldaten der Live-Demo | `assets/js/main.js` → `REVENUE`, `COSTS`, `REGIONS`, `COST_BLOCKS` |
 | Preise | `index.html` im Abschnitt `#preise` |

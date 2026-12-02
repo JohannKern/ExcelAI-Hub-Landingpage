@@ -420,17 +420,18 @@
       var name = form.elements.namedItem("name");
       var company = form.elements.namedItem("company");
       var email = form.elements.namedItem("email");
-      var message = form.elements.namedItem("message");
+      var topic = form.elements.namedItem("topic");
+      var details = form.elements.namedItem("details");
       var consent = form.elements.namedItem("consent");
 
       var invalid = [];
 
       if (!name.value.trim()) invalid.push(name);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) invalid.push(email);
-      if (!message.value.trim()) invalid.push(message);
+      if (!topic.value) invalid.push(topic);
       if (!consent.checked) invalid.push(consent);
 
-      [name, company, email, message].forEach(function (field) {
+      [name, company, email, topic, details].forEach(function (field) {
         setError(field, invalid.indexOf(field) !== -1);
       });
 
@@ -442,13 +443,16 @@
       }
 
       var subject = "Anfrage über ExcelAI Hub" + (company.value.trim() ? " – " + company.value.trim() : "");
+      var notes = details.value.trim();
       var body = [
         "Name: " + name.value.trim(),
         company.value.trim() ? "Unternehmen: " + company.value.trim() : "",
         "E-Mail: " + email.value.trim(),
         "",
-        "Anliegen:",
-        message.value.trim(),
+        "Anliegen: " + topic.value.trim(),
+        notes ? "" : null,
+        notes ? "Ergänzende Informationen:" : null,
+        notes,
         "",
         "— gesendet über die ExcelAI Hub Landingpage"
       ].filter(Boolean).join("\n");
@@ -464,7 +468,11 @@
     });
 
     form.addEventListener("input", function (event) {
-      if (event.target.matches("input, textarea")) setError(event.target, false);
+      if (event.target.matches("input, textarea, select")) setError(event.target, false);
+    });
+
+    form.addEventListener("change", function (event) {
+      if (event.target.matches("select")) setError(event.target, false);
     });
   }
 

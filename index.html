@@ -540,8 +540,21 @@
             <input id="email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="message">Worum geht es?</label>
-            <textarea id="message" name="message" rows="3" required placeholder="z. B. monatlicher Umsatzreport aus drei Excel-Dateien"></textarea>
+            <label for="topic">Worum geht es?</label>
+            <select id="topic" name="topic" required>
+              <option value="" selected disabled>Bitte passende Lösung auswählen</option>
+              <option value="Excel-Auswertung per Frage">Excel-Auswertung per Frage</option>
+              <option value="Word-Dokumente auswerten">Word-Dokumente auswerten</option>
+              <option value="Berichte automatisch erstellen">Berichte automatisch erstellen</option>
+              <option value="Unternehmenswissen bündeln">Unternehmenswissen bündeln</option>
+              <option value="Texte und Angebote entwerfen">Texte und Angebote entwerfen</option>
+              <option value="An bestehende Systeme anbinden">An bestehende Systeme anbinden</option>
+              <option value="Sonstiges / keine passende Auswahl dabei">Sonstiges / keine passende Auswahl dabei</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="details">Ergänzende Informationen <span class="label-optional">(optional)</span></label>
+            <textarea id="details" name="details" rows="3" placeholder="z. B. monatlicher Umsatzreport aus drei Excel-Dateien, gewünschter Zeitrahmen, besondere Wünsche"></textarea>
           </div>
           <label class="consent">
             <input type="checkbox" id="consent" name="consent" required>

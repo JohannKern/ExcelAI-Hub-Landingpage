@@ -1508,7 +1508,8 @@ button { font: inherit; }
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid rgba(148, 163, 184, 0.28);
@@ -1524,7 +1525,8 @@ button { font: inherit; }
 .field textarea::placeholder { color: #5b6b82; }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   outline: none;
   border-color: rgba(52, 211, 153, 0.7);
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
@@ -1532,8 +1534,31 @@ button { font: inherit; }
 
 .field textarea { resize: vertical; min-height: 92px; }
 
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.field select:invalid { color: #5b6b82; }
+
+.field select option { color: #0b1220; background: #ffffff; }
+
+.field label .label-optional {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #7c8ba1;
+}
+
 .field.has-error input,
-.field.has-error textarea { border-color: rgba(248, 113, 113, 0.75); }
+.field.has-error textarea,
+.field.has-error select { border-color: rgba(248, 113, 113, 0.75); }
 
 .consent {
   display: flex;
