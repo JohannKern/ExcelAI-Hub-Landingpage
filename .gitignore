@@ -1,0 +1,16 @@
+# Lokale und temporäre Dateien (die Landingpage selbst braucht keinen Build)
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporäre Dateien
+*.log
+*.tmp
+node_modules/
