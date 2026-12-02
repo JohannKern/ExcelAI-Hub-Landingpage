@@ -17,8 +17,8 @@ Website auf GitHub Pages veröffentlichen und getrennt von der Anwendung pflegen
 ```text
 landingpage/
 ├── index.html                     # komplette Landingpage (Hero, Lösungen, Demo, Preise, FAQ, Kontakt)
-├── impressum.html                 # Impressum (Platzhalter ausfüllen!)
-├── datenschutz.html               # Datenschutzerklärung (Platzhalter ausfüllen!)
+├── impressum.html                 # Impressum (statische Ersatzfassung)
+├── datenschutz.html               # Datenschutzerklärung (statische Ersatzfassung)
 ├── 404.html                       # Fehlerseite für unbekannte Pfade
 ├── robots.txt                     # Crawler-Hinweise
 ├── sitemap.xml                    # Sitemap für Suchmaschinen
@@ -121,9 +121,6 @@ konfiguriert oder erreichbar ist.
 | Umsatzsteuer ein-/ausblenden | Feld **„Umsatzsteuer-Abschnitt anzeigen“** |
 | Texte, Abschnitte, Reihenfolge | `/admin/` → **Rechtstexte** → Impressum bzw. Datenschutzerklärung |
 | Vorschau (nur für Mitarbeiter) | `/rechtliches/vorschau/impressum/` und `/rechtliches/vorschau/datenschutz/` |
-
-Sobald Firma, Anschrift, PLZ, Ort und E-Mail hinterlegt sind, verschwindet der
-Hinweis für den Betreiber auf der Landingpage automatisch.
 
 ### Schnittstelle
 

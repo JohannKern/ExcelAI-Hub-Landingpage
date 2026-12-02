@@ -12,7 +12,6 @@
 
   if (!apiUrl || !slug || !container) return;
 
-  var note = document.getElementById("legal-note");
   var controller = new AbortController();
   var timeoutId = window.setTimeout(function () { controller.abort(); }, 6000);
 
@@ -30,7 +29,7 @@
     .then(function (data) {
       var page = data && data.pages ? data.pages[slug] : null;
       if (!page) return;
-      render(page, data.company || {});
+      render(page);
     })
     .catch(function () {
       /* Kein Treffer oder API nicht erreichbar: statische Fassung bleibt sichtbar. */
@@ -136,17 +135,7 @@
     return paragraph;
   }
 
-  function showNote(message) {
-    if (!note) return;
-    note.innerHTML = "";
-    var strong = document.createElement("strong");
-    strong.textContent = "Hinweis: ";
-    note.appendChild(strong);
-    note.appendChild(document.createTextNode(message));
-    note.hidden = false;
-  }
-
-  function render(page, company) {
+  function render(page) {
     setText("legal-title", page.title);
     setText("legal-subtitle", page.subtitle);
     if (page.title) document.title = page.title + " – ExcelAI Hub";
@@ -166,14 +155,5 @@
     if (updated) fragment.appendChild(updated);
 
     container.replaceChildren(fragment);
-
-    if (company.is_configured) {
-      if (note) note.hidden = true;
-    } else {
-      showNote(
-        "Die Unternehmensdaten sind noch nicht vollständig hinterlegt. " +
-        "Ergänzen Sie Firma, Anschrift und E-Mail im Django-Admin unter „Unternehmensdaten“."
-      );
-    }
   }
 })();

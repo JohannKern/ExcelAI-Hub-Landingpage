@@ -10,7 +10,7 @@ window.EXCELAI_CONFIG = {
 
   /* Kontaktadresse fÃ¼r Formular und Footer.
      Leer = Standardwert aus assets/js/main.js. */
-  contactEmail: ""
+  contactEmail: "johann.kern1161@gmail.com"
 };
 
 
