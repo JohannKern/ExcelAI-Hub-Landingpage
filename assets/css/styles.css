@@ -1726,6 +1726,14 @@ button { font: inherit; }
   color: #64748b;
 }
 
+.legal-updated {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .hero-inner { gap: 44px; }

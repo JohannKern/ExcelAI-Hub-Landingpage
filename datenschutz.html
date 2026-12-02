@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="legal-page">
+<body class="legal-page" data-legal-page="datenschutz">
   <header class="site-header is-scrolled">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="ExcelAI Hub – zur Startseite">
@@ -40,13 +40,13 @@
     <div class="legal-head">
       <div class="container" style="max-width: 760px; padding-inline: 24px;">
         <a class="back" href="index.html">← Zurück zur Startseite</a>
-        <h1>Datenschutzerklärung</h1>
-        <p>Informationen gemäß Art. 13 DSGVO</p>
+        <h1 id="legal-title">Datenschutzerklärung</h1>
+        <p id="legal-subtitle">Informationen gemäß Art. 13 DSGVO</p>
       </div>
     </div>
 
     <div class="legal-body">
-      <div class="placeholder-note">
+      <div class="placeholder-note" id="legal-note">
         <strong>Hinweis an den Betreiber:</strong> Diese Erklärung beschreibt den aktuellen
         technischen Aufbau der Seite (statische Dateien auf GitHub Pages, kein Tracking,
         Kontakt per E-Mail-Programm). Ergänzen Sie die Verantwortlichen-Angaben und prüfen
@@ -54,6 +54,7 @@
         anderer Datenverarbeitung einsetzen.
       </div>
 
+      <div id="legal-content">
       <h2>1. Verantwortlicher</h2>
       <p>
         [Vor- und Nachname bzw. Firma]<br>
@@ -125,6 +126,7 @@
 
       <h2>7. Stand</h2>
       <p>Diese Datenschutzerklärung hat den Stand <span class="js-year">2026</span>.</p>
+      </div>
     </div>
   </main>
 
@@ -134,6 +136,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/legal.js" defer></script>
 </body>
 </html>

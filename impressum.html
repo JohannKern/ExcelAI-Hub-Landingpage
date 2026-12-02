@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="legal-page">
+<body class="legal-page" data-legal-page="impressum">
   <header class="site-header is-scrolled">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="ExcelAI Hub – zur Startseite">
@@ -40,18 +40,19 @@
     <div class="legal-head">
       <div class="container" style="max-width: 760px; padding-inline: 24px;">
         <a class="back" href="index.html">← Zurück zur Startseite</a>
-        <h1>Impressum</h1>
-        <p>Angaben gemäß § 5 DDG (vormals § 5 TMG)</p>
+        <h1 id="legal-title">Impressum</h1>
+        <p id="legal-subtitle">Angaben gemäß § 5 DDG (vormals § 5 TMG)</p>
       </div>
     </div>
 
     <div class="legal-body">
-      <div class="placeholder-note">
+      <div class="placeholder-note" id="legal-note">
         <strong>Hinweis an den Betreiber:</strong> Die eckigen Klammern sind Platzhalter
         und müssen vor der Veröffentlichung durch Ihre echten Angaben ersetzt werden.
         Diese Vorlage ersetzt keine Rechtsberatung – lassen Sie sie im Zweifel prüfen.
       </div>
 
+      <div id="legal-content">
       <h2>Anbieter</h2>
       <p>
         [Vor- und Nachname bzw. Firma]<br>
@@ -108,6 +109,7 @@
         für den privaten, nicht kommerziellen Gebrauch gestattet, sofern nicht anders
         angegeben.
       </p>
+      </div>
     </div>
   </main>
 
@@ -117,6 +119,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/legal.js" defer></script>
 </body>
 </html>

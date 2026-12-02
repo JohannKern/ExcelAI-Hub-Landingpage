@@ -25,7 +25,9 @@ landingpage/
 ├── .nojekyll                      # Jekyll auf GitHub Pages deaktivieren
 ├── assets/
 │   ├── css/styles.css             # gesamtes Design inkl. Responsive und Farbvariablen
+│   ├── js/config.js               # API-URL und Kontaktadresse (zentrale Konfiguration)
 │   ├── js/main.js                 # Navigation, Demo, Kontaktformular, Animationen
+│   ├── js/legal.js                # lädt Impressum/Datenschutz aus der Django-API
 │   └── img/
 │       ├── favicon.svg            # Favicon
 │       └── og-image.png           # Vorschaubild für Social Media
@@ -80,11 +82,11 @@ npx serve .
 | --- | --- |
 | Texte, Abschnitte, Reihenfolge | `index.html` |
 | Farben, Abstände, Typografie | `assets/css/styles.css` – Variablen am Anfang unter `:root` |
-| Kontakt-E-Mail-Adresse | `assets/js/main.js` → `CONTACT_EMAIL` (gilt für Formular und Footer-Link) |
+| Kontakt-E-Mail-Adresse | `assets/js/config.js` → `contactEmail` |
+| Impressum & Datenschutz | Django-Admin (PostgreSQL) – siehe unten; die HTML-Dateien enthalten nur die statische Ersatzfassung |
 | Beispieldaten der Live-Demo | `assets/js/main.js` → `REVENUE`, `COSTS`, `REGIONS`, `COST_BLOCKS` |
 | Preise | `index.html` im Abschnitt `#preise` |
 | Favicon / Social-Vorschaubild | `assets/img/favicon.svg`, `assets/img/og-image.png` |
-| Rechtliche Angaben | `impressum.html`, `datenschutz.html` |
 
 ### Design in Kürze
 
@@ -100,6 +102,50 @@ npx serve .
 Die interaktive Demo im Abschnitt `#demo` rechnet mit fest hinterlegten Beispieldaten
 im Browser. Möchten Sie andere Zahlen zeigen, passen Sie die Arrays in `main.js` an –
 die Antworten (Summen, Durchschnitt, Wachstum, Anteile) werden daraus berechnet.
+
+---
+
+## Impressum und Datenschutz aus der Datenbank
+
+Die Inhalte der beiden Rechtsseiten liegen in der Django-Anwendung (PostgreSQL) und
+werden dort im Admin gepflegt. Die Landingpage lädt sie über eine öffentliche,
+schreibgeschützte JSON-API. Die Dateien `impressum.html` und `datenschutz.html`
+enthalten weiterhin eine statische Ersatzfassung – sie erscheint, solange keine API
+konfiguriert oder erreichbar ist.
+
+### Im Backend pflegen
+
+| Was | Wo |
+| --- | --- |
+| Firma, Anschrift, Kontakt, USt-IdNr. | `/admin/` → **Unternehmensdaten** |
+| Umsatzsteuer ein-/ausblenden | Feld **„Umsatzsteuer-Abschnitt anzeigen“** |
+| Texte, Abschnitte, Reihenfolge | `/admin/` → **Rechtstexte** → Impressum bzw. Datenschutzerklärung |
+| Vorschau (nur für Mitarbeiter) | `/rechtliches/vorschau/impressum/` und `/rechtliches/vorschau/datenschutz/` |
+
+Sobald Firma, Anschrift, PLZ, Ort und E-Mail hinterlegt sind, verschwindet der
+Hinweis für den Betreiber auf der Landingpage automatisch.
+
+### Schnittstelle
+
+`GET /api/legal/` liefert Unternehmensdaten und beide Seiten als JSON.
+Der Endpunkt ist öffentlich und nur lesend; CORS ist für alle Origins erlaubt,
+weil Impressum und Datenschutz ohnehin öffentlich sind.
+
+### Landingpage verbinden
+
+In `assets/js/config.js` die Adresse der Django-Anwendung eintragen:
+
+```js
+window.EXCELAI_CONFIG = {
+  legalApiUrl: "https://app.ihre-domain.de/api/legal/",
+  contactEmail: "kontakt@ihre-domain.de"
+};
+```
+
+- **Leer lassen** = statische Ersatzfassung bleibt sichtbar.
+- Auf GitHub Pages nur eine **HTTPS**-Adresse eintragen (Mixed Content wird sonst
+  vom Browser blockiert).
+- Für lokale Tests: `http://localhost:8000/api/legal/`.
 
 ---
 
@@ -141,8 +187,11 @@ umzustellen.
 
 ## Vor dem Livegang prüfen
 
-- [ ] `impressum.html` und `datenschutz.html`: alle Platzhalter in eckigen Klammern ersetzen
-- [ ] `CONTACT_EMAIL` in `assets/js/main.js` auf die echte Adresse setzen
+- [ ] Unternehmensdaten im Django-Admin vollständig ausfüllen
+- [ ] Umsatzsteuer-Abschnitt prüfen (ein- bzw. ausblenden)
+- [ ] Impressum und Datenschutz im Admin gegenlesen und freigeben
+- [ ] `legalApiUrl` in `assets/js/config.js` auf die öffentliche HTTPS-Adresse setzen
+- [ ] `contactEmail` in `assets/js/config.js` auf die echte Adresse setzen
 - [ ] Preise und Leistungsumfang fachlich freigeben
 - [ ] Seite einmal auf dem Smartphone prüfen (Navigation, Formular, Demo)
 - [ ] Links im Footer und die Sprungmarken testen
@@ -154,4 +203,5 @@ umzustellen.
 Dieser Ordner ist **kein Teil** der Django-App. Er wird nicht von Django ausgeliefert
 und ist nicht in `STATICFILES_DIRS` eingebunden. Die Django-Anwendung und die
 Landingpage können unabhängig voneinander entwickelt, versioniert und veröffentlicht
-werden.
+werden. Einzige Verbindung ist die optionale, schreibgeschützte JSON-API
+(`/api/legal/`) für Impressum und Datenschutz.

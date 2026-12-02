@@ -9,8 +9,9 @@
      Konfiguration
      --------------------------------------------------------- */
   // Diese Adresse wird für den Kontakt-Link und das Kontaktformular genutzt.
-  // Beim Einsatz für ein anderes Unternehmen hier anpassen.
-  var CONTACT_EMAIL = "kontakt@excelai-hub.de";
+  // Beim Einsatz für ein anderes Unternehmen hier oder in assets/js/config.js anpassen.
+  var CONFIG = window.EXCELAI_CONFIG || {};
+  var CONTACT_EMAIL = String(CONFIG.contactEmail || "kontakt@excelai-hub.de").trim();
 
   /* ---------------------------------------------------------
      Beispieldaten der Demo (bewusst klein und nachvollziehbar)
