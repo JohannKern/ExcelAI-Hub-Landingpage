@@ -10,6 +10,30 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
 
+  <script>
+    /* Sprache so früh wie möglich anwenden, damit beim ersten Aufruf kein
+       deutsches Aufblitzen entsteht (Englisch ist die Standardsprache). */
+    (function () {
+      var lang = "en";
+      try {
+        lang = localStorage.getItem("excelai.lang") || "";
+        if (!lang) {
+          var match = document.cookie.match(/(?:^|;\s*)excelai_lang=([^;]+)/);
+          lang = match ? decodeURIComponent(match[1]) : "";
+        }
+      } catch (error) { /* Speicher nicht verfügbar – Englisch als Standard */ }
+      if (lang !== "de" && lang !== "en") lang = "en";
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute("data-lang", lang);
+      if (lang !== "de") {
+        document.documentElement.classList.add("i18n-pending");
+        window.setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1500);
+      }
+    })();
+  </script>
+
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="ExcelAI Hub – individuelle KI-Lösungen ohne eigene KI-Abteilung">
@@ -42,11 +66,11 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipLink">Zum Inhalt springen</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="ExcelAI Hub – zur Startseite">
+      <a class="brand" href="#top" aria-label="ExcelAI Hub – zur Startseite" data-i18n-aria-label="nav.brandLabel">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" role="img" focusable="false">
             <rect x="3" y="4" width="20" height="24" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -57,19 +81,30 @@
         <span class="brand-text">ExcelAI <strong>Hub</strong></span>
       </a>
 
-      <nav class="nav" aria-label="Hauptnavigation">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#loesungen">Lösungen</a></li>
-          <li><a href="#demo">Live-Demo</a></li>
-          <li><a href="#ablauf">Ablauf</a></li>
-          <li><a href="#preise">Preise</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#kontakt">Erstgespräch</a></li>
-        </ul>
-      </nav>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria-label="nav.label">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen" data-i18n-aria-label="nav.openMenu">
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="#loesungen" data-i18n="nav.solutions">Lösungen</a></li>
+            <li><a href="#demo" data-i18n="nav.demo">Live-Demo</a></li>
+            <li><a href="#ablauf" data-i18n="nav.process">Ablauf</a></li>
+            <li><a href="#preise" data-i18n="nav.pricing">Preise</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+            <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#kontakt" data-i18n="nav.cta">Erstgespräch</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Sprache wählen" data-i18n-aria-label="lang.label">
+          <svg class="lang-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2.8 10h14.4M10 2.8c2 2 3 4.4 3 7.2s-1 5.2-3 7.2c-2-2-3-4.4-3-7.2s1-5.2 3-7.2Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="true" title="Switch to English" aria-label="Switch to English">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="de" aria-pressed="false" title="Auf Deutsch umschalten" aria-label="Auf Deutsch umschalten">DE</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -80,9 +115,9 @@
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse"></span>KI-Lösungen als Service</p>
-          <h1>KI, die Ihre <span class="grad">Excel-Daten</span> und Dokumente zum Sprechen bringt.</h1>
-          <p class="lead">
+          <p class="eyebrow"><span class="pulse"></span><span data-i18n="hero.eyebrow">KI-Lösungen als Service</span></p>
+          <h1 data-i18n-html="hero.title">KI, die Ihre <span class="grad">Excel-Daten</span> und Dokumente zum Sprechen bringt.</h1>
+          <p class="lead" data-i18n="hero.lead">
             ExcelAI Hub verbindet Ihre Excel-Dateien, Word-Dokumente und Daten aus anderen
             Unternehmensanwendungen mit künstlicher Intelligenz. Wir bauen daraus eine
             Lösung für genau Ihre Aufgabe – als kostengünstigen SaaS-Dienst, den wir
@@ -91,36 +126,36 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#kontakt">
-              Kostenlos testen
+              <span data-i18n="hero.ctaPrimary">Kostenlos testen</span>
               <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#demo">Live-Demo ausprobieren</a>
+            <a class="btn btn-ghost btn-lg" href="#demo" data-i18n="hero.ctaSecondary">Live-Demo ausprobieren</a>
           </div>
           <ul class="hero-facts">
-            <li>Kostenlos &amp; unverbindlich</li>
-            <li>Ohne eigene KI-Fachkräfte</li>
-            <li>DSGVO-konform umsetzbar</li>
+            <li data-i18n="hero.fact1">Kostenlos &amp; unverbindlich</li>
+            <li data-i18n="hero.fact2">Ohne eigene KI-Fachkräfte</li>
+            <li data-i18n="hero.fact3">DSGVO-konform umsetzbar</li>
           </ul>
         </div>
 
-        <div class="hero-visual" aria-label="Beispiel: Frage an eine Excel-Datei und automatische Antwort">
+        <div class="hero-visual" aria-label="Beispiel: Frage an eine Excel-Datei und automatische Antwort" data-i18n-aria-label="hero.visualLabel">
           <div class="app-card">
             <div class="app-bar">
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="app-title">ExcelAI Hub · Analyse</span>
+              <span class="app-title" data-i18n="hero.appTitle">ExcelAI Hub · Analyse</span>
             </div>
             <div class="app-body">
               <div class="file-chip">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 2.5h6l4 4V17a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 5 17V3a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 2.5V7h4.5M7.2 10.5h5.6M7.2 13.5h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-                umsatz_2025.xlsx
-                <span class="file-meta">12 Monate · 4 Regionen</span>
+                <span data-i18n="hero.file">umsatz_2025.xlsx</span>
+                <span class="file-meta" data-i18n="hero.fileMeta">12 Monate · 4 Regionen</span>
               </div>
 
-              <div class="bubble bubble-user">Wie hat sich unser Umsatz in diesem Jahr entwickelt?</div>
+              <div class="bubble bubble-user" data-i18n="hero.question">Wie hat sich unser Umsatz in diesem Jahr entwickelt?</div>
 
               <div class="bubble bubble-ai">
-                <p class="bubble-label">Antwort</p>
-                <p>
+                <p class="bubble-label" data-i18n="common.answer">Antwort</p>
+                <p data-i18n-html="hero.answer">
                   Der Umsatz stieg von <strong>48.200&nbsp;€</strong> im Januar auf
                   <strong>71.200&nbsp;€</strong> im Dezember – ein Plus von <strong>47,7&nbsp;%</strong>.
                   Jahresgesamt: <strong>668.300&nbsp;€</strong>.
@@ -131,23 +166,23 @@
           </div>
           <div class="float-badge float-badge-top">
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Antwort in Sekunden
+            <span data-i18n="hero.badgeTop">Antwort in Sekunden</span>
           </div>
           <div class="float-badge float-badge-bottom">
             <span class="spark" aria-hidden="true">✦</span>
-            Keine Formel nötig
+            <span data-i18n="hero.badgeBottom">Keine Formel nötig</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Trust strip -->
-    <section class="trust" aria-label="Rahmenbedingungen">
+    <section class="trust" aria-label="Rahmenbedingungen" data-i18n-aria-label="trust.label">
       <div class="container trust-inner">
-        <p class="trust-item"><strong>Ohne eigene KI-Fachkräfte</strong><span>Wir übernehmen Aufbau, Betrieb und Wartung.</span></p>
-        <p class="trust-item"><strong>Kostenlos starten</strong><span>Testversion ohne Investition, monatlich kündbar.</span></p>
-        <p class="trust-item"><strong>Ihre Daten bleiben Ihre</strong><span>EU-Hosting oder lokal in Ihrem Netz.</span></p>
-        <p class="trust-item"><strong>Auf Deutsch</strong><span>Beratung, Oberfläche und Support.</span></p>
+        <p class="trust-item"><strong data-i18n="trust.item1.title">Ohne eigene KI-Fachkräfte</strong><span data-i18n="trust.item1.text">Wir übernehmen Aufbau, Betrieb und Wartung.</span></p>
+        <p class="trust-item"><strong data-i18n="trust.item2.title">Kostenlos starten</strong><span data-i18n="trust.item2.text">Testversion ohne Investition, monatlich kündbar.</span></p>
+        <p class="trust-item"><strong data-i18n="trust.item3.title">Ihre Daten bleiben Ihre</strong><span data-i18n="trust.item3.text">EU-Hosting oder lokal in Ihrem Netz.</span></p>
+        <p class="trust-item"><strong data-i18n="trust.item4.title">Auf Deutsch</strong><span data-i18n="trust.item4.text">Beratung, Oberfläche und Support.</span></p>
       </div>
     </section>
 
@@ -155,9 +190,9 @@
     <section class="section section-tight" id="problem">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow eyebrow-dark">Der Alltag im Mittelstand</p>
-          <h2>Die Daten sind da.<br>Es fehlt nur die Antwort.</h2>
-          <p class="section-sub">
+          <p class="eyebrow eyebrow-dark" data-i18n="problem.eyebrow">Der Alltag im Mittelstand</p>
+          <h2 data-i18n-html="problem.title">Die Daten sind da.<br>Es fehlt nur die Antwort.</h2>
+          <p class="section-sub" data-i18n="problem.sub">
             In den meisten Unternehmen steckt das Wissen bereits in Tabellen, Angeboten,
             Protokollen und Berichten – oft in Excel, Word oder einer Fachanwendung.
             Es herauszuholen kostet Zeit, weil die KI-Kompetenz dafür meist fehlt.
@@ -169,22 +204,22 @@
             <div class="pain-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M4 19V5m0 14h16M8 15l3.5-4.5L15 13l4-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h3>Reporting kostet Stunden</h3>
-            <p>Jeden Monat dieselben Auswertungen, dieselben Formeln, dieselben Copy-and-paste-Schleifen – obwohl die Daten längst vorliegen.</p>
+            <h3 data-i18n="problem.card1.title">Reporting kostet Stunden</h3>
+            <p data-i18n="problem.card1.text">Jeden Monat dieselben Auswertungen, dieselben Formeln, dieselben Copy-and-paste-Schleifen – obwohl die Daten längst vorliegen.</p>
           </article>
           <article class="pain-card">
             <div class="pain-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M12 8v5m0 3.2v.3M10.3 3.9 2.6 17.2A1.6 1.6 0 0 0 4 19.6h16a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </div>
-            <h3>Wissen hängt an Personen</h3>
-            <p>Nur eine Kollegin weiß, welche Tabelle die richtige ist. Fällt sie aus, steht die Auswertung – und niemand findet den Faden wieder.</p>
+            <h3 data-i18n="problem.card2.title">Wissen hängt an Personen</h3>
+            <p data-i18n="problem.card2.text">Nur eine Kollegin weiß, welche Tabelle die richtige ist. Fällt sie aus, steht die Auswertung – und niemand findet den Faden wieder.</p>
           </article>
           <article class="pain-card">
             <div class="pain-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </div>
-            <h3>KI klingt nach Großprojekt</h3>
-            <p>Fachkräfte für KI fehlen, Anbieter sprechen von PoCs und sechsstelligen Budgets. Also bleibt es beim „irgendwann mal“ – obwohl die Daten längst da sind.</p>
+            <h3 data-i18n="problem.card3.title">KI klingt nach Großprojekt</h3>
+            <p data-i18n="problem.card3.text">Fachkräfte für KI fehlen, Anbieter sprechen von PoCs und sechsstelligen Budgets. Also bleibt es beim „irgendwann mal“ – obwohl die Daten längst da sind.</p>
           </article>
         </div>
       </div>
@@ -194,9 +229,9 @@
     <section class="section" id="loesungen">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow eyebrow-dark">Lösungen</p>
-          <h2>Ein Baukasten für Ihre konkreten Aufgaben</h2>
-          <p class="section-sub">
+          <p class="eyebrow eyebrow-dark" data-i18n="solutions.eyebrow">Lösungen</p>
+          <h2 data-i18n="solutions.title">Ein Baukasten für Ihre konkreten Aufgaben</h2>
+          <p class="section-sub" data-i18n="solutions.sub">
             Sie beschreiben den Anwendungsfall – wir setzen ihn um und erweitern ihn
             schrittweise. Alle Lösungen entstehen auf derselben erweiterbaren Grundlage:
             Dateien und Daten aus Excel, Word, E-Mail oder anderen Unternehmensanwendungen
@@ -210,58 +245,58 @@
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
             </div>
-            <h3>Excel-Auswertung per Frage</h3>
-            <p>„Welche Artikel haben die beste Marge?“ – Antwort direkt aus der Tabelle, inklusive Zahlen und Grafik. Ohne Pivot-Tabelle neu zu bauen.</p>
-            <ul class="tag-list"><li>Umsatz &amp; Kosten</li><li>Kennzahlen</li><li>Abweichungen</li></ul>
+            <h3 data-i18n="solutions.card1.title">Excel-Auswertung per Frage</h3>
+            <p data-i18n="solutions.card1.text">„Welche Artikel haben die beste Marge?“ – Antwort direkt aus der Tabelle, inklusive Zahlen und Grafik. Ohne Pivot-Tabelle neu zu bauen.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card1.tag1">Umsatz &amp; Kosten</li><li data-i18n="solutions.card1.tag2">Kennzahlen</li><li data-i18n="solutions.card1.tag3">Abweichungen</li></ul>
           </article>
 
           <article class="solution-card">
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M6 3.5h7.5L19 9v11.5H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 3.5V9h6M9 13h7M9 16.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </div>
-            <h3>Word-Dokumente auswerten</h3>
-            <p>Angebote, Verträge und Protokolle durchsuchen und zusammenfassen. Wichtige Fristen, Beträge und Vereinbarungen finden, statt zu blättern.</p>
-            <ul class="tag-list"><li>Zusammenfassungen</li><li>Vertragsprüfung</li><li>Recherche</li></ul>
+            <h3 data-i18n="solutions.card2.title">Word-Dokumente auswerten</h3>
+            <p data-i18n="solutions.card2.text">Angebote, Verträge und Protokolle durchsuchen und zusammenfassen. Wichtige Fristen, Beträge und Vereinbarungen finden, statt zu blättern.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card2.tag1">Zusammenfassungen</li><li data-i18n="solutions.card2.tag2">Vertragsprüfung</li><li data-i18n="solutions.card2.tag3">Recherche</li></ul>
           </article>
 
           <article class="solution-card">
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </div>
-            <h3>Berichte automatisch erstellen</h3>
-            <p>Aus Ihren Daten entsteht der Monatsbericht: Zahlen, Kommentare, Auffälligkeiten. Einmal eingerichtet, läuft er wiederkehrend.</p>
-            <ul class="tag-list"><li>Monatsreport</li><li>Vorstandsvorlage</li><li>Kennzahlen-Blatt</li></ul>
+            <h3 data-i18n="solutions.card3.title">Berichte automatisch erstellen</h3>
+            <p data-i18n="solutions.card3.text">Aus Ihren Daten entsteht der Monatsbericht: Zahlen, Kommentare, Auffälligkeiten. Einmal eingerichtet, läuft er wiederkehrend.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card3.tag1">Monatsreport</li><li data-i18n="solutions.card3.tag2">Vorstandsvorlage</li><li data-i18n="solutions.card3.tag3">Kennzahlen-Blatt</li></ul>
           </article>
 
           <article class="solution-card">
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12v9.2M4 7l8 5 8-5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/></svg>
             </div>
-            <h3>Unternehmenswissen bündeln</h3>
-            <p>Preislisten, Richtlinien, Anleitungen und Erfahrungswissen an einer Stelle – durchsuchbar in normaler Sprache, für alle im Team.</p>
-            <ul class="tag-list"><li>Wissensdatenbank</li><li>Onboarding</li><li>Support</li></ul>
+            <h3 data-i18n="solutions.card4.title">Unternehmenswissen bündeln</h3>
+            <p data-i18n="solutions.card4.text">Preislisten, Richtlinien, Anleitungen und Erfahrungswissen an einer Stelle – durchsuchbar in normaler Sprache, für alle im Team.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card4.tag1">Wissensdatenbank</li><li data-i18n="solutions.card4.tag2">Onboarding</li><li data-i18n="solutions.card4.tag3">Support</li></ul>
           </article>
 
           <article class="solution-card">
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 7.5h13M5.5 12h8M5.5 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m16 10 1.6 3.4 3.4 1.6-3.4 1.6L16 20l-1.6-3.4L11 15l3.4-1.6z" fill="currentColor"/></svg>
             </div>
-            <h3>Texte &amp; Angebote entwerfen</h3>
-            <p>Angebotstexte, Ausschreibungen oder Produktbeschreibungen auf Basis Ihrer Vorlagen – im Ton Ihres Unternehmens, nicht im KI-Standardton.</p>
-            <ul class="tag-list"><li>Angebote</li><li>E-Mails</li><li>Produkttexte</li></ul>
+            <h3 data-i18n="solutions.card5.title">Texte &amp; Angebote entwerfen</h3>
+            <p data-i18n="solutions.card5.text">Angebotstexte, Ausschreibungen oder Produktbeschreibungen auf Basis Ihrer Vorlagen – im Ton Ihres Unternehmens, nicht im KI-Standardton.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card5.tag1">Angebote</li><li data-i18n="solutions.card5.tag2">E-Mails</li><li data-i18n="solutions.card5.tag3">Produkttexte</li></ul>
           </article>
 
           <article class="solution-card">
             <div class="solution-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/><path d="M4 12a8 8 0 0 1 8-8m8 8a8 8 0 0 1-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </div>
-            <h3>An Ihre Systeme angebunden</h3>
-            <p>CSV, Excel, Word, E-Mail, Freigaben oder Datenbankexport – wir holen die Daten dort ab, wo sie heute liegen. Auch ohne API.</p>
-            <ul class="tag-list"><li>Schnittstellen</li><li>Importe</li><li>Automatisierung</li></ul>
+            <h3 data-i18n="solutions.card6.title">An Ihre Systeme angebunden</h3>
+            <p data-i18n="solutions.card6.text">CSV, Excel, Word, E-Mail, Freigaben oder Datenbankexport – wir holen die Daten dort ab, wo sie heute liegen. Auch ohne API.</p>
+            <ul class="tag-list"><li data-i18n="solutions.card6.tag1">Schnittstellen</li><li data-i18n="solutions.card6.tag2">Importe</li><li data-i18n="solutions.card6.tag3">Automatisierung</li></ul>
           </article>
         </div>
 
-        <p class="section-note">
+        <p class="section-note" data-i18n-html="solutions.note">
           Ihr Fall ist nicht dabei? Genau dafür ist der Baukasten gedacht –
           <a href="#kontakt">sprechen Sie uns an</a>.
         </p>
@@ -272,9 +307,9 @@
     <section class="section section-dark" id="demo">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="eyebrow">Interaktive Demo</p>
-          <h2>Probieren Sie es aus – direkt im Browser</h2>
-          <p class="section-sub">
+          <p class="eyebrow" data-i18n="demo.eyebrow">Interaktive Demo</p>
+          <h2 data-i18n="demo.title">Probieren Sie es aus – direkt im Browser</h2>
+          <p class="section-sub" data-i18n="demo.sub">
             ExcelAI Hub ist bewusst als durchgängiges Beispielprojekt angelegt und wird
             Schritt für Schritt bis zur KI-gestützten Analyse (Phase 4) umgesetzt:
             Anmeldung, Dashboard, Excel-Upload und Auswertung greifen ineinander. Genau
@@ -289,35 +324,35 @@
             <div class="demo-panel-head">
               <span class="file-chip file-chip-dark">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 2.5h6l4 4V17a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 5 17V3a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                beispiel_umsatz_2025.xlsx
+                <span data-i18n="demo.file">beispiel_umsatz_2025.xlsx</span>
               </span>
-              <span class="demo-hint">Beispieldaten</span>
+              <span class="demo-hint" data-i18n="demo.sample">Beispieldaten</span>
             </div>
 
-            <div class="demo-questions" role="group" aria-label="Beispielfragen">
-              <button class="chip" type="button" data-question="best-month">Welcher Monat war am stärksten?</button>
-              <button class="chip" type="button" data-question="trend">Wie hat sich der Umsatz entwickelt?</button>
-              <button class="chip" type="button" data-question="region">Welche Region trägt am meisten bei?</button>
-              <button class="chip" type="button" data-question="costs">Wo liegen die größten Kosten?</button>
+            <div class="demo-questions" role="group" aria-label="Beispielfragen" data-i18n-aria-label="demo.questionsLabel">
+              <button class="chip" type="button" data-question="best-month" data-i18n="demo.q.bestMonth">Welcher Monat war am stärksten?</button>
+              <button class="chip" type="button" data-question="trend" data-i18n="demo.q.trend">Wie hat sich der Umsatz entwickelt?</button>
+              <button class="chip" type="button" data-question="region" data-i18n="demo.q.region">Welche Region trägt am meisten bei?</button>
+              <button class="chip" type="button" data-question="costs" data-i18n="demo.q.costs">Wo liegen die größten Kosten?</button>
             </div>
 
             <div class="demo-log" id="demo-log" aria-live="polite">
               <div class="demo-empty" id="demo-empty">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                <p>Wählen Sie oben eine Frage, um eine Beispielantwort zu sehen.</p>
+                <p data-i18n="demo.empty">Wählen Sie oben eine Frage, um eine Beispielantwort zu sehen.</p>
               </div>
             </div>
           </div>
 
           <aside class="demo-side">
-            <h3>Was hier automatisch passiert</h3>
+            <h3 data-i18n="demo.sideTitle">Was hier automatisch passiert</h3>
             <ol class="step-mini">
-              <li><span>1</span>Tabelle einlesen und Spalten erkennen</li>
-              <li><span>2</span>Frage in eine Auswertung übersetzen</li>
-              <li><span>3</span>Ergebnis berechnen und prüfen</li>
-              <li><span>4</span>Antwort verständlich formulieren</li>
+              <li data-i18n-html="demo.step1"><span>1</span>Tabelle einlesen und Spalten erkennen</li>
+              <li data-i18n-html="demo.step2"><span>2</span>Frage in eine Auswertung übersetzen</li>
+              <li data-i18n-html="demo.step3"><span>3</span>Ergebnis berechnen und prüfen</li>
+              <li data-i18n-html="demo.step4"><span>4</span>Antwort verständlich formulieren</li>
             </ol>
-            <p class="demo-disclaimer">
+            <p class="demo-disclaimer" data-i18n="demo.disclaimer">
               Diese Demo nutzt fest hinterlegte Beispieldaten und einfache Berechnungen.
               Sie zeigt das Prinzip – in der Anwendung werden Ihre Excel- und Word-Dateien
               eingelesen und die Antworten von einem Sprachmodell formuliert.
@@ -331,9 +366,9 @@
     <section class="section" id="ablauf">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow eyebrow-dark">So funktioniert die Zusammenarbeit</p>
-          <h2>In vier Schritten zur ersten Auswertung</h2>
-          <p class="section-sub">
+          <p class="eyebrow eyebrow-dark" data-i18n="process.eyebrow">So funktioniert die Zusammenarbeit</p>
+          <h2 data-i18n="process.title">In vier Schritten zur ersten Auswertung</h2>
+          <p class="section-sub" data-i18n="process.sub">
             Kein Change-Projekt, keine Schulungswochen. Wir starten mit einem konkreten
             Anwendungsfall und einem Ergebnis, das Sie sofort nutzen können – zunächst
             kostenlos und ohne Verpflichtung.
@@ -344,33 +379,33 @@
           <li class="timeline-item">
             <div class="timeline-marker">01</div>
             <div class="timeline-body">
-              <h3>Erstgespräch (30 Minuten)</h3>
-              <p>Wir hören zu: Wo entsteht heute Aufwand, welche Dateien und Systeme liegen vor, was soll am Ende herauskommen? Sie erhalten eine ehrliche Einschätzung, ob KI hier hilft – oder nicht.</p>
-              <p class="timeline-meta">Kostenlos · per Video oder Telefon</p>
+              <h3 data-i18n="process.step1.title">Erstgespräch (30 Minuten)</h3>
+              <p data-i18n="process.step1.text">Wir hören zu: Wo entsteht heute Aufwand, welche Dateien und Systeme liegen vor, was soll am Ende herauskommen? Sie erhalten eine ehrliche Einschätzung, ob KI hier hilft – oder nicht.</p>
+              <p class="timeline-meta" data-i18n="process.step1.meta">Kostenlos · per Video oder Telefon</p>
             </div>
           </li>
           <li class="timeline-item">
             <div class="timeline-marker">02</div>
             <div class="timeline-body">
-              <h3>Kostenlose Testversion mit Ihren Daten</h3>
-              <p>Ein Anwendungsfall, ein klarer Umfang, kein Preis: Wir richten die Lösung mit Ihren echten Excel- oder Word-Dateien ein und Sie prüfen das Ergebnis im eigenen Alltag.</p>
-              <p class="timeline-meta">Kostenlos · typischerweise 1–2 Wochen</p>
+              <h3 data-i18n="process.step2.title">Kostenlose Testversion mit Ihren Daten</h3>
+              <p data-i18n="process.step2.text">Ein Anwendungsfall, ein klarer Umfang, kein Preis: Wir richten die Lösung mit Ihren echten Excel- oder Word-Dateien ein und Sie prüfen das Ergebnis im eigenen Alltag.</p>
+              <p class="timeline-meta" data-i18n="process.step2.meta">Kostenlos · typischerweise 1–2 Wochen</p>
             </div>
           </li>
           <li class="timeline-item">
             <div class="timeline-marker">03</div>
             <div class="timeline-body">
-              <h3>Freigabe &amp; Betrieb als SaaS</h3>
-              <p>Wenn der Nutzen belegt ist, läuft die Lösung als SaaS-Dienst – gehostet in der EU oder auf Ihrem Server. Updates, Anpassungen und Support sind Teil des Pakets, bezahlt wird monatlich.</p>
-              <p class="timeline-meta">Monatlich kündbar</p>
+              <h3 data-i18n="process.step3.title">Freigabe &amp; Betrieb als SaaS</h3>
+              <p data-i18n="process.step3.text">Wenn der Nutzen belegt ist, läuft die Lösung als SaaS-Dienst – gehostet in der EU oder auf Ihrem Server. Updates, Anpassungen und Support sind Teil des Pakets, bezahlt wird monatlich.</p>
+              <p class="timeline-meta" data-i18n="process.step3.meta">Monatlich kündbar</p>
             </div>
           </li>
           <li class="timeline-item">
             <div class="timeline-marker">04</div>
             <div class="timeline-body">
-              <h3>Schrittweise erweitern</h3>
-              <p>Neue Datei, neue Frage, neue Anwendung: Wir erweitern die bestehende Lösung, statt jedes Mal neu zu beginnen – von weiteren Excel-Tabellen bis zu Daten aus Ihren Fachsystemen.</p>
-              <p class="timeline-meta">Jederzeit möglich</p>
+              <h3 data-i18n="process.step4.title">Schrittweise erweitern</h3>
+              <p data-i18n="process.step4.text">Neue Datei, neue Frage, neue Anwendung: Wir erweitern die bestehende Lösung, statt jedes Mal neu zu beginnen – von weiteren Excel-Tabellen bis zu Daten aus Ihren Fachsystemen.</p>
+              <p class="timeline-meta" data-i18n="process.step4.meta">Jederzeit möglich</p>
             </div>
           </li>
         </ol>
@@ -381,43 +416,43 @@
     <section class="section section-tinted" id="vorteile">
       <div class="container split">
         <div class="split-copy">
-          <p class="eyebrow eyebrow-dark">Warum ExcelAI Hub</p>
-          <h2>Gemacht für Unternehmen ohne eigene KI-Fachkräfte</h2>
-          <p class="section-sub section-sub-left">
+          <p class="eyebrow eyebrow-dark" data-i18n="why.eyebrow">Warum ExcelAI Hub</p>
+          <h2 data-i18n="why.title">Gemacht für Unternehmen ohne eigene KI-Fachkräfte</h2>
+          <p class="section-sub section-sub-left" data-i18n="why.sub">
             Große Beratungen verkaufen Strategiepapiere, Tool-Anbieter verkaufen Lizenzen.
             Wir übernehmen Aufbau und Betrieb der Lösung, die Sie im Alltag tatsächlich
             entlastet – und erklären sie in verständlicher Sprache.
           </p>
           <ul class="check-list">
-            <li><strong>Verständlich statt technisch.</strong> Sie beschreiben Ihr Problem in Ihren Worten – wir übersetzen es in eine Lösung und erklären, was passiert.</li>
-            <li><strong>Kostenlos testen, dann entscheiden.</strong> Der Einstieg ist kostenlos: Sie prüfen einen Anwendungsfall mit Ihren eigenen Dateien, bevor Kosten entstehen.</li>
-            <li><strong>Klein starten, sicher wachsen.</strong> Erster Nutzen in Wochen, nicht in Quartalen. Erweiterungen erst, wenn der Nutzen belegt ist.</li>
-            <li><strong>Erweiterbare Grundlage.</strong> Neue Dateitypen, weitere Anwendungen, zusätzliche Fragen – die Lösung wächst mit Ihren Anforderungen, ohne Neuentwicklung.</li>
-            <li><strong>Transparente Kosten.</strong> Feste monatliche Preise, keine versteckten Beratungstage. Sie wissen vorher, was es kostet.</li>
-            <li><strong>Ihre Daten, Ihre Kontrolle.</strong> Verarbeitung in der EU oder vollständig in Ihrem Netz. Löschkonzept und Auftragsverarbeitung inklusive.</li>
-            <li><strong>Kein Vendor-Lock-in.</strong> Wir dokumentieren Aufbau und Prompts, damit Sie nicht abhängig von einer Blackbox sind.</li>
+            <li data-i18n-html="why.item1"><strong>Verständlich statt technisch.</strong> Sie beschreiben Ihr Problem in Ihren Worten – wir übersetzen es in eine Lösung und erklären, was passiert.</li>
+            <li data-i18n-html="why.item2"><strong>Kostenlos testen, dann entscheiden.</strong> Der Einstieg ist kostenlos: Sie prüfen einen Anwendungsfall mit Ihren eigenen Dateien, bevor Kosten entstehen.</li>
+            <li data-i18n-html="why.item3"><strong>Klein starten, sicher wachsen.</strong> Erster Nutzen in Wochen, nicht in Quartalen. Erweiterungen erst, wenn der Nutzen belegt ist.</li>
+            <li data-i18n-html="why.item4"><strong>Erweiterbare Grundlage.</strong> Neue Dateitypen, weitere Anwendungen, zusätzliche Fragen – die Lösung wächst mit Ihren Anforderungen, ohne Neuentwicklung.</li>
+            <li data-i18n-html="why.item5"><strong>Transparente Kosten.</strong> Feste monatliche Preise, keine versteckten Beratungstage. Sie wissen vorher, was es kostet.</li>
+            <li data-i18n-html="why.item6"><strong>Ihre Daten, Ihre Kontrolle.</strong> Verarbeitung in der EU oder vollständig in Ihrem Netz. Löschkonzept und Auftragsverarbeitung inklusive.</li>
+            <li data-i18n-html="why.item7"><strong>Kein Vendor-Lock-in.</strong> Wir dokumentieren Aufbau und Prompts, damit Sie nicht abhängig von einer Blackbox sind.</li>
           </ul>
           <div class="split-actions">
-            <a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen</a>
-            <a class="btn btn-link" href="#preise">Preise ansehen</a>
+            <a class="btn btn-primary" href="#kontakt" data-i18n="why.ctaPrimary">Unverbindlich anfragen</a>
+            <a class="btn btn-link" href="#preise" data-i18n="why.ctaSecondary">Preise ansehen</a>
           </div>
         </div>
 
         <div class="split-visual">
           <div class="stat-card">
-            <p class="stat-label">Beispiel: Monatsbericht</p>
-            <p class="stat-value">4 Std. <span>→ 5 Min.</span></p>
-            <p class="stat-note">Zeit von der Datensammlung bis zur fertigen Auswertung – abhängig von Datenlage und Umfang.</p>
+            <p class="stat-label" data-i18n="why.statLabel">Beispiel: Monatsbericht</p>
+            <p class="stat-value" data-i18n-html="why.statValue">4 Std. <span>→ 5 Min.</span></p>
+            <p class="stat-note" data-i18n="why.statNote">Zeit von der Datensammlung bis zur fertigen Auswertung – abhängig von Datenlage und Umfang.</p>
             <div class="stat-bars" aria-hidden="true">
-              <div><span>Daten zusammenstellen</span><i style="--w: 46%"></i></div>
-              <div><span>Formeln &amp; Pivot</span><i style="--w: 72%"></i></div>
-              <div><span>Bericht schreiben</span><i style="--w: 58%"></i></div>
-              <div><span>Mit ExcelAI Hub</span><i class="is-accent" style="--w: 14%"></i></div>
+              <div><span data-i18n="why.bar1">Daten zusammenstellen</span><i style="--w: 46%"></i></div>
+              <div><span data-i18n="why.bar2">Formeln &amp; Pivot</span><i style="--w: 72%"></i></div>
+              <div><span data-i18n="why.bar3">Bericht schreiben</span><i style="--w: 58%"></i></div>
+              <div><span data-i18n="why.bar4">Mit ExcelAI Hub</span><i class="is-accent" style="--w: 14%"></i></div>
             </div>
           </div>
           <div class="quote-card">
-            <p>„Wir wollten KI nutzen, aber nicht erst eine Abteilung dafür aufbauen. Nach zwei Wochen Testversion lief die Auswertung von allein.“</p>
-            <p class="quote-meta">Typische Rückmeldung aus einer Testversion</p>
+            <p data-i18n="why.quote">„Wir wollten KI nutzen, aber nicht erst eine Abteilung dafür aufbauen. Nach zwei Wochen Testversion lief die Auswertung von allein.“</p>
+            <p class="quote-meta" data-i18n="why.quoteMeta">Typische Rückmeldung aus einer Testversion</p>
           </div>
         </div>
       </div>
@@ -427,9 +462,9 @@
     <section class="section" id="preise">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow eyebrow-dark">Preise</p>
-          <h2>Kostenlos starten, danach kalkulierbar</h2>
-          <p class="section-sub">
+          <p class="eyebrow eyebrow-dark" data-i18n="pricing.eyebrow">Preise</p>
+          <h2 data-i18n="pricing.title">Kostenlos starten, danach kalkulierbar</h2>
+          <p class="section-sub" data-i18n="pricing.sub">
             Der Einstieg kostet nichts: Sie testen einen Anwendungsfall mit Ihren Daten und
             entscheiden erst danach. Alle Pakete enthalten Einrichtung, Betrieb und Support.
           </p>
@@ -437,50 +472,50 @@
 
         <div class="price-grid">
           <article class="price-card">
-            <h3>Einstieg (kostenlos)</h3>
-            <p class="price">0,00&nbsp;€ <small>/ Monat</small></p>
-            <p class="price-desc">Kostenlose Testversion mit einem Anwendungsfall – ideal für den ersten Schritt.</p>
+            <h3 data-i18n="pricing.card1.title">Einstieg (kostenlos)</h3>
+            <p class="price" data-i18n-html="pricing.card1.price">0,00&nbsp;€ <small>/ Monat</small></p>
+            <p class="price-desc" data-i18n="pricing.card1.desc">Kostenlose Testversion mit einem Anwendungsfall – ideal für den ersten Schritt.</p>
             <ul class="price-list">
-              <li>1 Anwendungsfall</li>
-              <li>bis 3 Nutzer</li>
-              <li>1 Datenquelle (z.&nbsp;B. Excel)</li>
-              <li>E-Mail-Support</li>
-              <li>Jederzeit beenden</li>
+              <li data-i18n="pricing.card1.feature1">1 Anwendungsfall</li>
+              <li data-i18n="pricing.card1.feature2">bis 3 Nutzer</li>
+              <li data-i18n="pricing.card1.feature3">1 Datenquelle (z.&nbsp;B. Excel)</li>
+              <li data-i18n="pricing.card1.feature4">E-Mail-Support</li>
+              <li data-i18n="pricing.card1.feature5">Jederzeit beenden</li>
             </ul>
-            <a class="btn btn-ghost-dark" href="#kontakt">Kostenlos testen</a>
+            <a class="btn btn-ghost-dark" href="#kontakt" data-i18n="pricing.card1.cta">Kostenlos testen</a>
           </article>
 
           <article class="price-card is-featured">
-            <p class="price-badge">Am häufigsten gewählt</p>
-            <h3>Wachstum</h3>
-            <p class="price"><span>ab</span> 349&nbsp;€ <small>/ Monat</small></p>
-            <p class="price-desc">Mehrere Aufgaben und Datenquellen, abgestimmt auf Ihr Team.</p>
+            <p class="price-badge" data-i18n="pricing.card2.badge">Am häufigsten gewählt</p>
+            <h3 data-i18n="pricing.card2.title">Wachstum</h3>
+            <p class="price" data-i18n-html="pricing.card2.price"><span>ab</span> 349&nbsp;€ <small>/ Monat</small></p>
+            <p class="price-desc" data-i18n="pricing.card2.desc">Mehrere Aufgaben und Datenquellen, abgestimmt auf Ihr Team.</p>
             <ul class="price-list">
-              <li>bis 5 Anwendungsfälle</li>
-              <li>bis 15 Nutzer</li>
-              <li>Excel, Word &amp; weitere Quellen</li>
-              <li>Monatliches Review &amp; Prioritätssupport</li>
-              <li>Berichte automatisiert</li>
+              <li data-i18n="pricing.card2.feature1">bis 5 Anwendungsfälle</li>
+              <li data-i18n="pricing.card2.feature2">bis 15 Nutzer</li>
+              <li data-i18n="pricing.card2.feature3">Excel, Word &amp; weitere Quellen</li>
+              <li data-i18n="pricing.card2.feature4">Monatliches Review &amp; Prioritätssupport</li>
+              <li data-i18n="pricing.card2.feature5">Berichte automatisiert</li>
             </ul>
-            <a class="btn btn-primary" href="#kontakt">Anfragen</a>
+            <a class="btn btn-primary" href="#kontakt" data-i18n="pricing.card2.cta">Anfragen</a>
           </article>
 
           <article class="price-card">
-            <h3>Individuell</h3>
-            <p class="price"><span>auf</span> Anfrage</p>
-            <p class="price-desc">Für mehrere Standorte, eigene Systeme oder besondere Anforderungen.</p>
+            <h3 data-i18n="pricing.card3.title">Individuell</h3>
+            <p class="price" data-i18n-html="pricing.card3.price"><span>auf</span> Anfrage</p>
+            <p class="price-desc" data-i18n="pricing.card3.desc">Für mehrere Standorte, eigene Systeme oder besondere Anforderungen.</p>
             <ul class="price-list">
-              <li>Unbegrenzte Anwendungsfälle</li>
-              <li>Eigene Schnittstellen</li>
-              <li>On-Premise-Betrieb möglich</li>
-              <li>Service-Level-Vereinbarung</li>
-              <li>Persönlicher Ansprechpartner</li>
+              <li data-i18n="pricing.card3.feature1">Unbegrenzte Anwendungsfälle</li>
+              <li data-i18n="pricing.card3.feature2">Eigene Schnittstellen</li>
+              <li data-i18n="pricing.card3.feature3">On-Premise-Betrieb möglich</li>
+              <li data-i18n="pricing.card3.feature4">Service-Level-Vereinbarung</li>
+              <li data-i18n="pricing.card3.feature5">Persönlicher Ansprechpartner</li>
             </ul>
-            <a class="btn btn-ghost-dark" href="#kontakt">Anfragen</a>
+            <a class="btn btn-ghost-dark" href="#kontakt" data-i18n="pricing.card3.cta">Anfragen</a>
           </article>
         </div>
 
-        <p class="price-note">
+        <p class="price-note" data-i18n="pricing.note">
           Der Einstieg ist kostenlos und unverbindlich. Für die weiteren Pakete gelten
           unverbindliche Richtwerte (netto, zzgl. USt.); der endgültige Preis richtet sich
           nach Umfang, Datenquellen und Betriebsmodell – Sie erhalten vor Beginn ein
@@ -493,38 +528,38 @@
     <section class="section section-tinted" id="faq">
       <div class="container faq-wrap">
         <div class="section-head section-head-left">
-          <p class="eyebrow eyebrow-dark">Häufige Fragen</p>
-          <h2>Was Unternehmen uns zuerst fragen</h2>
+          <p class="eyebrow eyebrow-dark" data-i18n="faq.eyebrow">Häufige Fragen</p>
+          <h2 data-i18n="faq.title">Was Unternehmen uns zuerst fragen</h2>
         </div>
 
         <div class="faq">
           <details>
-            <summary>Brauchen wir eigene KI-Experten oder eine IT-Abteilung?</summary>
-            <p>Nein. Wir übernehmen Einrichtung, Betrieb und Wartung. Sie benötigen lediglich eine Ansprechperson, die den fachlichen Prozess kennt und Ergebnisse freigibt. Technisches Wissen ist nicht erforderlich.</p>
+            <summary data-i18n="faq.q1.title">Brauchen wir eigene KI-Experten oder eine IT-Abteilung?</summary>
+            <p data-i18n="faq.q1.text">Nein. Wir übernehmen Einrichtung, Betrieb und Wartung. Sie benötigen lediglich eine Ansprechperson, die den fachlichen Prozess kennt und Ergebnisse freigibt. Technisches Wissen ist nicht erforderlich.</p>
           </details>
           <details>
-            <summary>Ist ExcelAI Hub ein fertiges Produkt oder ein Baukasten?</summary>
-            <p>ExcelAI Hub ist zunächst ein durchgängiges Beispielprojekt: von der Anmeldung über den Datei-Upload bis zur KI-gestützten Auswertung. Es zeigt die Möglichkeiten und den praktischen Nutzen solcher Lösungen. Darauf aufbauend dient es als flexible, erweiterbare Grundlage – wir binden Ihre Dateien aus Excel, Word und anderen Unternehmensanwendungen ein und lösen damit Ihre individuellen betrieblichen Aufgaben.</p>
+            <summary data-i18n="faq.q2.title">Ist ExcelAI Hub ein fertiges Produkt oder ein Baukasten?</summary>
+            <p data-i18n="faq.q2.text">ExcelAI Hub ist zunächst ein durchgängiges Beispielprojekt: von der Anmeldung über den Datei-Upload bis zur KI-gestützten Auswertung. Es zeigt die Möglichkeiten und den praktischen Nutzen solcher Lösungen. Darauf aufbauend dient es als flexible, erweiterbare Grundlage – wir binden Ihre Dateien aus Excel, Word und anderen Unternehmensanwendungen ein und lösen damit Ihre individuellen betrieblichen Aufgaben.</p>
           </details>
           <details>
-            <summary>Wo werden unsere Daten verarbeitet?</summary>
-            <p>Das legen Sie fest. Möglich sind Verarbeitung in der EU (Auftragsverarbeitung nach DSGVO) oder ein Betrieb vollständig in Ihrem Netz, bei dem keine Daten das Unternehmen verlassen. Für jeden Fall erstellen wir vorab ein kurzes Konzept inklusive Löschfristen.</p>
+            <summary data-i18n="faq.q3.title">Wo werden unsere Daten verarbeitet?</summary>
+            <p data-i18n="faq.q3.text">Das legen Sie fest. Möglich sind Verarbeitung in der EU (Auftragsverarbeitung nach DSGVO) oder ein Betrieb vollständig in Ihrem Netz, bei dem keine Daten das Unternehmen verlassen. Für jeden Fall erstellen wir vorab ein kurzes Konzept inklusive Löschfristen.</p>
           </details>
           <details>
-            <summary>Was kostet ein realistischer Einstieg?</summary>
-            <p>Der Einstieg ist kostenlos: Sie starten mit einer Testversion für einen Anwendungsfall – mit Ihren eigenen Daten und ohne Investition. Erst wenn der Nutzen überzeugt, wechseln Sie in ein monatliches Paket. Sie erhalten vorab ein festes Angebot – ohne Überraschungen.</p>
+            <summary data-i18n="faq.q4.title">Was kostet ein realistischer Einstieg?</summary>
+            <p data-i18n="faq.q4.text">Der Einstieg ist kostenlos: Sie starten mit einer Testversion für einen Anwendungsfall – mit Ihren eigenen Daten und ohne Investition. Erst wenn der Nutzen überzeugt, wechseln Sie in ein monatliches Paket. Sie erhalten vorab ein festes Angebot – ohne Überraschungen.</p>
           </details>
           <details>
-            <summary>Wie lange dauert es bis zum ersten Ergebnis?</summary>
-            <p>Für klar abgegrenzte Aufgaben wie eine wiederkehrende Excel-Auswertung meist ein bis zwei Wochen. Komplexere Anbindungen an bestehende Systeme brauchen länger – das klären wir im Erstgespräch ehrlich.</p>
+            <summary data-i18n="faq.q5.title">Wie lange dauert es bis zum ersten Ergebnis?</summary>
+            <p data-i18n="faq.q5.text">Für klar abgegrenzte Aufgaben wie eine wiederkehrende Excel-Auswertung meist ein bis zwei Wochen. Komplexere Anbindungen an bestehende Systeme brauchen länger – das klären wir im Erstgespräch ehrlich.</p>
           </details>
           <details>
-            <summary>Was passiert, wenn die KI falsch antwortet?</summary>
-            <p>Ergebnisse werden nachvollziehbar dargestellt: mit Quelle, Berechnung und Zahlen. Kritische Ausgaben werden nicht automatisch versendet, sondern zur Prüfung freigegeben. Sie entscheiden, wo die KI unterstützt und wo der Mensch entscheidet.</p>
+            <summary data-i18n="faq.q6.title">Was passiert, wenn die KI falsch antwortet?</summary>
+            <p data-i18n="faq.q6.text">Ergebnisse werden nachvollziehbar dargestellt: mit Quelle, Berechnung und Zahlen. Kritische Ausgaben werden nicht automatisch versendet, sondern zur Prüfung freigegeben. Sie entscheiden, wo die KI unterstützt und wo der Mensch entscheidet.</p>
           </details>
           <details>
-            <summary>Können wir später erweitern oder wieder aufhören?</summary>
-            <p>Beides ist jederzeit möglich. Erweiterungen bauen auf der bestehenden Lösung auf – weitere Dateitypen, zusätzliche Datenquellen oder neue Fragen. Die monatlichen Pakete sind kündbar; Ihre Daten und Konfigurationen erhalten Sie auf Wunsch als Export.</p>
+            <summary data-i18n="faq.q7.title">Können wir später erweitern oder wieder aufhören?</summary>
+            <p data-i18n="faq.q7.text">Beides ist jederzeit möglich. Erweiterungen bauen auf der bestehenden Lösung auf – weitere Dateitypen, zusätzliche Datenquellen oder neue Fragen. Die monatlichen Pakete sind kündbar; Ihre Daten und Konfigurationen erhalten Sie auf Wunsch als Export.</p>
           </details>
         </div>
       </div>
@@ -534,58 +569,58 @@
     <section class="section section-dark contact" id="kontakt">
       <div class="container contact-inner">
         <div class="contact-copy">
-          <p class="eyebrow">Nächster Schritt</p>
-          <h2>Reden wir 30 Minuten über Ihren Fall</h2>
-          <p class="section-sub section-sub-light">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Nächster Schritt</p>
+          <h2 data-i18n="contact.title">Reden wir 30 Minuten über Ihren Fall</h2>
+          <p class="section-sub section-sub-light" data-i18n="contact.sub">
             Erzählen Sie uns, welche Aufgabe heute Zeit kostet. Sie erhalten eine
             ehrliche Einschätzung, einen groben Lösungsweg und eine Idee für Ihre
             kostenlose Testversion – ohne Verkaufsdruck und ohne technisches Vorwissen.
           </p>
           <ul class="contact-facts">
-            <li>Antwort innerhalb von 24 Stunden an Werktagen</li>
-            <li>Kostenlose Testversion statt Vorabinvestition</li>
-            <li>Auch wenn KI nicht die richtige Lösung ist, sagen wir das</li>
+            <li data-i18n="contact.fact1">Antwort innerhalb von 24 Stunden an Werktagen</li>
+            <li data-i18n="contact.fact2">Kostenlose Testversion statt Vorabinvestition</li>
+            <li data-i18n="contact.fact3">Auch wenn KI nicht die richtige Lösung ist, sagen wir das</li>
           </ul>
         </div>
 
         <form class="contact-form" id="contact-form" novalidate>
           <div class="field">
-            <label for="name">Name</label>
+            <label for="name" data-i18n="contact.name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="company">Unternehmen</label>
+            <label for="company" data-i18n="contact.company">Unternehmen</label>
             <input id="company" name="company" type="text" autocomplete="organization">
           </div>
           <div class="field">
-            <label for="email">E-Mail</label>
+            <label for="email" data-i18n="contact.email">E-Mail</label>
             <input id="email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="topic">Worum geht es?</label>
+            <label for="topic" data-i18n="contact.topic">Worum geht es?</label>
             <select id="topic" name="topic" required>
-              <option value="" selected disabled>Bitte passende Lösung auswählen</option>
-              <option value="Kostenlose Testversion / erst einmal ausprobieren">Kostenlose Testversion / erst einmal ausprobieren</option>
-              <option value="Excel-Auswertung per Frage">Excel-Auswertung per Frage</option>
-              <option value="Word-Dokumente auswerten">Word-Dokumente auswerten</option>
-              <option value="Berichte automatisch erstellen">Berichte automatisch erstellen</option>
-              <option value="Unternehmenswissen bündeln">Unternehmenswissen bündeln</option>
-              <option value="Texte und Angebote entwerfen">Texte und Angebote entwerfen</option>
-              <option value="An bestehende Systeme anbinden">An bestehende Systeme anbinden</option>
-              <option value="Sonstiges / keine passende Auswahl dabei">Sonstiges / keine passende Auswahl dabei</option>
+              <option value="" selected disabled data-i18n="contact.topicPlaceholder">Bitte passende Lösung auswählen</option>
+              <option value="Kostenlose Testversion / erst einmal ausprobieren" data-i18n="contact.topic1">Kostenlose Testversion / erst einmal ausprobieren</option>
+              <option value="Excel-Auswertung per Frage" data-i18n="contact.topic2">Excel-Auswertung per Frage</option>
+              <option value="Word-Dokumente auswerten" data-i18n="contact.topic3">Word-Dokumente auswerten</option>
+              <option value="Berichte automatisch erstellen" data-i18n="contact.topic4">Berichte automatisch erstellen</option>
+              <option value="Unternehmenswissen bündeln" data-i18n="contact.topic5">Unternehmenswissen bündeln</option>
+              <option value="Texte und Angebote entwerfen" data-i18n="contact.topic6">Texte und Angebote entwerfen</option>
+              <option value="An bestehende Systeme anbinden" data-i18n="contact.topic7">An bestehende Systeme anbinden</option>
+              <option value="Sonstiges / keine passende Auswahl dabei" data-i18n="contact.topic8">Sonstiges / keine passende Auswahl dabei</option>
             </select>
           </div>
           <div class="field">
-            <label for="details">Ergänzende Informationen <span class="label-optional">(optional)</span></label>
-            <textarea id="details" name="details" rows="3" placeholder="z. B. monatlicher Umsatzreport aus drei Excel-Dateien, gewünschter Zeitrahmen, besondere Wünsche"></textarea>
+            <label for="details" data-i18n-html="contact.detailsLabel">Ergänzende Informationen <span class="label-optional">(optional)</span></label>
+            <textarea id="details" name="details" rows="3" placeholder="z. B. monatlicher Umsatzreport aus drei Excel-Dateien, gewünschter Zeitrahmen, besondere Wünsche" data-i18n-placeholder="contact.detailsPlaceholder"></textarea>
           </div>
           <label class="consent">
             <input type="checkbox" id="consent" name="consent" required>
-            <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+            <span data-i18n-html="contact.consent">Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
           </label>
-          <button class="btn btn-primary btn-block" type="submit">Anfrage vorbereiten</button>
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="contact.submit">Anfrage vorbereiten</button>
           <p class="form-status" id="form-status" role="status"></p>
-          <p class="form-note">
+          <p class="form-note" data-i18n="contact.note">
             Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht.
             Es werden keine Daten an einen Server gesendet.
           </p>
@@ -597,7 +632,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="ExcelAI Hub – zur Startseite">
+        <a class="brand" href="#top" aria-label="ExcelAI Hub – zur Startseite" data-i18n-aria-label="footer.brandLabel">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" role="img" focusable="false">
               <rect x="3" y="4" width="20" height="24" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -607,41 +642,42 @@
           </span>
           <span class="brand-text">ExcelAI <strong>Hub</strong></span>
         </a>
-        <p>KI-gestützte Lösungen für kleine und mittlere Unternehmen – als flexibler SaaS-Dienst, ohne eigene KI-Fachkräfte, kostenlos testbar und schrittweise erweiterbar.</p>
+        <p data-i18n="footer.brandText">KI-gestützte Lösungen für kleine und mittlere Unternehmen – als flexibler SaaS-Dienst, ohne eigene KI-Fachkräfte, kostenlos testbar und schrittweise erweiterbar.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <div>
-          <h3>Angebot</h3>
+          <h3 data-i18n="footer.offering">Angebot</h3>
           <ul>
-            <li><a href="#loesungen">Lösungen</a></li>
-            <li><a href="#demo">Live-Demo</a></li>
-            <li><a href="#preise">Preise</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#loesungen" data-i18n="footer.solutions">Lösungen</a></li>
+            <li><a href="#demo" data-i18n="footer.demo">Live-Demo</a></li>
+            <li><a href="#preise" data-i18n="footer.pricing">Preise</a></li>
+            <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
           </ul>
         </div>
         <div>
-          <h3>Kontakt</h3>
+          <h3 data-i18n="footer.contact">Kontakt</h3>
           <ul>
-            <li><a href="#kontakt">Erstgespräch</a></li>
-            <li><a href="#" data-contact-mail>E-Mail schreiben</a></li>
+            <li><a href="#kontakt" data-i18n="footer.intro">Erstgespräch</a></li>
+            <li><a href="#" data-contact-mail data-i18n="footer.email">E-Mail schreiben</a></li>
           </ul>
         </div>
         <div>
-          <h3>Rechtliches</h3>
+          <h3 data-i18n="footer.legal">Rechtliches</h3>
           <ul>
-            <li><a href="impressum.html">Impressum</a></li>
-            <li><a href="datenschutz.html">Datenschutz</a></li>
+            <li><a href="impressum.html" data-i18n="footer.imprint">Impressum</a></li>
+            <li><a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> ExcelAI Hub</p>
-      <p>Statische Seite · gehostet auf GitHub Pages</p>
+      <p data-i18n="footer.hosting">Statische Seite · gehostet auf GitHub Pages</p>
     </div>
   </footer>
 
   <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

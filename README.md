@@ -26,6 +26,7 @@ landingpage/
 ├── assets/
 │   ├── css/styles.css             # gesamtes Design inkl. Responsive und Farbvariablen
 │   ├── js/config.js               # API-URL und Kontaktadresse (zentrale Konfiguration)
+│   ├── js/i18n.js                 # Sprachumschaltung Deutsch/Englisch inkl. Übersetzungen
 │   ├── js/main.js                 # Navigation, Demo, Kontaktformular, Animationen
 │   ├── js/legal.js                # lädt Impressum/Datenschutz aus der Django-API
 │   └── img/
@@ -83,6 +84,7 @@ npx serve .
 | Texte, Abschnitte, Reihenfolge | `index.html` |
 | Farben, Abstände, Typografie | `assets/css/styles.css` – Variablen am Anfang unter `:root` |
 | Kontakt-E-Mail-Adresse | `assets/js/config.js` → `contactEmail` |
+| Texte in Englisch/Deutsch | `assets/js/i18n.js` → `MESSAGES` (siehe unten) |
 | Auswahlliste im Anfrageformular | `index.html` → `select#topic` (Optionen ergänzen/ändern) |
 | Impressum & Datenschutz | Django-Admin (PostgreSQL) – siehe unten; die HTML-Dateien enthalten nur die statische Ersatzfassung |
 | Beispieldaten der Live-Demo | `assets/js/main.js` → `REVENUE`, `COSTS`, `REGIONS`, `COST_BLOCKS` |
@@ -103,6 +105,31 @@ npx serve .
 Die interaktive Demo im Abschnitt `#demo` rechnet mit fest hinterlegten Beispieldaten
 im Browser. Möchten Sie andere Zahlen zeigen, passen Sie die Arrays in `main.js` an –
 die Antworten (Summen, Durchschnitt, Wachstum, Anteile) werden daraus berechnet.
+
+---
+
+## Sprachumschaltung (Deutsch / Englisch)
+
+Oben rechts in der Kopfzeile steht eine Umschaltung **EN / DE**. Sie übersetzt die
+gesamte Landingpage inklusive Demo-Antworten, Formular und Metadaten.
+
+- **Standardsprache beim ersten Aufruf:** Englisch.
+- **Speicherung:** Die Auswahl liegt in `localStorage` (`excelai.lang`); als
+  Rückfallebene wird zusätzlich das Cookie `excelai_lang` gesetzt. Bei jedem weiteren
+  Aufruf erscheint die zuletzt gewählte Sprache.
+- **Rechtliche Seiten** (`impressum.html`, `datenschutz.html`) bleiben bewusst
+  deutschsprachig, da es sich um verbindliche Rechtstexte handelt.
+
+### Übersetzungen bearbeiten
+
+Alle Texte stehen in `assets/js/i18n.js` im Objekt `MESSAGES` – je ein Block für
+`de` und `en`. In `index.html` verweist `data-i18n="schlüssel"` auf einen Eintrag,
+`data-i18n-html="schlüssel"` erlaubt Auszeichnung (z. B. `<strong>` oder Links).
+`data-i18n-aria-label`, `data-i18n-placeholder` und `data-i18n-title` übersetzen
+Attribute; dynamische Demo-Texte nutzen `I18N.t()` in `main.js`.
+
+Ein neuer Text braucht also zwei Dinge: einen Eintrag in beiden Sprachblöcken und
+das passende `data-i18n`-Attribut am Element.
 
 ---
 
@@ -192,6 +219,8 @@ umzustellen.
 - [ ] `contactEmail` in `assets/js/config.js` auf die echte Adresse setzen
 - [ ] Preise und Leistungsumfang fachlich freigeben
 - [ ] Seite einmal auf dem Smartphone prüfen (Navigation, Formular, Demo)
+- [ ] Beide Sprachen prüfen (EN/DE): Texte, Demo-Antworten, Formular, Seitentitel
+- [ ] Sprachwechsel neuladen: gewählte Sprache muss erhalten bleiben
 - [ ] Links im Footer und die Sprungmarken testen
 
 ---
