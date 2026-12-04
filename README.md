@@ -16,7 +16,7 @@ Website auf GitHub Pages veröffentlichen und getrennt von der Anwendung pflegen
 
 ```text
 landingpage/
-├── index.html                     # komplette Landingpage (Hero, Datenquellen, Lösungen, Webanwendung, Team & Zugänge, Demo, Preise, FAQ, Kontakt)
+├── index.html                     # komplette Landingpage (Hero, Datenquellen inkl. Chatbot-Abgrenzung, Lösungen, Webanwendung, inhaltliche Phasen, Team & Zugänge, Demo, Preise inkl. Begriffsdefinitionen, FAQ, Kontakt)
 ├── impressum.html                 # Impressum (statische Ersatzfassung)
 ├── datenschutz.html               # Datenschutzerklärung (statische Ersatzfassung)
 ├── 404.html                       # Fehlerseite für unbekannte Pfade

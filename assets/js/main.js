@@ -610,7 +610,8 @@
   function initReveal() {
     var targets = document.querySelectorAll(
       ".section-head, .pain-card, .solution-card, .timeline-item, .stat-card, .quote-card, " +
-      ".price-card, .faq details, .split-copy, .split-visual, .demo-panel, .demo-side"
+      ".price-card, .faq details, .split-copy, .split-visual, .demo-panel, .demo-side, " +
+      ".difference-panel, .phase-card, .terms-box"
     );
 
     if (!targets.length) return;
