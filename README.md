@@ -16,7 +16,7 @@ Website auf GitHub Pages veröffentlichen und getrennt von der Anwendung pflegen
 
 ```text
 landingpage/
-├── index.html                     # komplette Landingpage (Hero, Datenquellen, Lösungen, Webanwendung, Demo, Preise, FAQ, Kontakt)
+├── index.html                     # komplette Landingpage (Hero, Datenquellen, Lösungen, Webanwendung, Team & Zugänge, Demo, Preise, FAQ, Kontakt)
 ├── impressum.html                 # Impressum (statische Ersatzfassung)
 ├── datenschutz.html               # Datenschutzerklärung (statische Ersatzfassung)
 ├── 404.html                       # Fehlerseite für unbekannte Pfade
@@ -90,6 +90,7 @@ npx serve .
 | Impressum & Datenschutz | Django-Admin (PostgreSQL) – siehe unten; die HTML-Dateien enthalten nur die statische Ersatzfassung |
 | Beispieldaten der Live-Demo | `assets/js/main.js` → `REVENUE`, `COSTS`, `REGIONS`, `COST_BLOCKS` |
 | Preise | `index.html` im Abschnitt `#preise` |
+| Team- und Nutzerverwaltungs-Texte | `index.html` im Abschnitt `#team`, Nutzerlimits in `#preise` und `#faq`; Übersetzungen in `assets/js/i18n.js` |
 | Favicon / Social-Vorschaubild | `assets/img/favicon.svg`, `assets/img/og-image.png` |
 
 ### Design in Kürze
@@ -238,7 +239,7 @@ umzustellen.
 - [ ] Impressum und Datenschutz im Admin gegenlesen und freigeben
 - [ ] `legalApiUrl` in `assets/js/config.js` auf die öffentliche HTTPS-Adresse setzen
 - [ ] `contactEmail` in `assets/js/config.js` auf die echte Adresse setzen
-- [ ] Preise und Leistungsumfang fachlich freigeben
+- [ ] Preise und Leistungsumfang fachlich freigeben (inkl. Nutzerlimits 3 / 15 / individuell)
 - [ ] Seite einmal auf dem Smartphone prüfen (Navigation, Formular, Demo)
 - [ ] Beide Sprachen prüfen (EN/DE): Texte, Demo-Antworten, Formular, Seitentitel
 - [ ] Sprachwechsel neuladen: gewählte Sprache muss erhalten bleiben
