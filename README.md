@@ -16,13 +16,14 @@ Website auf GitHub Pages veröffentlichen und getrennt von der Anwendung pflegen
 
 ```text
 landingpage/
-├── index.html                     # komplette Landingpage (Hero, Lösungen, Demo, Preise, FAQ, Kontakt)
+├── index.html                     # komplette Landingpage (Hero, Datenquellen, Lösungen, Webanwendung, Demo, Preise, FAQ, Kontakt)
 ├── impressum.html                 # Impressum (statische Ersatzfassung)
 ├── datenschutz.html               # Datenschutzerklärung (statische Ersatzfassung)
 ├── 404.html                       # Fehlerseite für unbekannte Pfade
 ├── robots.txt                     # Crawler-Hinweise
 ├── sitemap.xml                    # Sitemap für Suchmaschinen
 ├── .nojekyll                      # Jekyll auf GitHub Pages deaktivieren
+├── Landingpage-veroeffentlichen.bat   # Windows: committen, pushen, Pages-Deploy auslösen
 ├── assets/
 │   ├── css/styles.css             # gesamtes Design inkl. Responsive und Farbvariablen
 │   ├── js/config.js               # API-URL und Kontaktadresse (zentrale Konfiguration)
@@ -97,7 +98,7 @@ npx serve .
   (`--accent`, `--ink`, `--paper`, `--radius` …).
 - Abschnitte wechseln zwischen dunkel (`.section-dark`) und hell (`.section`,
   `.section-tinted`).
-- Die Seite ist mobile-first getestet; Umbruchpunkte liegen bei 1080, 960, 820 und 680 px.
+- Die Seite ist mobile-first getestet; Umbruchpunkte liegen bei 1080, 960, 900 und 680 px.
 - Animationen respektieren `prefers-reduced-motion`.
 
 ### Demo-Daten
@@ -191,6 +192,24 @@ git add .
 git commit -m "Landingpage aktualisiert"
 git push
 ```
+
+### Schnellveröffentlichung unter Windows
+
+Im Ordner liegt **`Landingpage-veroeffentlichen.bat`**. Ein Doppelklick genügt:
+
+1. sammelt alle Änderungen und fragt nach einer Commit-Nachricht (Enter = automatisch),
+2. committet und pusht nach `main`,
+3. öffnet auf Wunsch die Live-Seite; die GitHub-Action startet automatisch.
+
+Probelauf ohne Commit und Push:
+
+```bat
+Landingpage-veroeffentlichen.bat /test
+```
+
+Der Probelauf zeigt die offenen Änderungen und prüft Anmeldung und Verbindung
+mit `git push --dry-run`. Voraussetzung ist ein installiertes Git mit
+eingerichtetem Zugriff auf das Repository.
 
 ### Einmalige Einstellung im Repository
 
