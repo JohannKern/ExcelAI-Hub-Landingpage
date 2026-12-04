@@ -26,7 +26,7 @@ landingpage/
 ├── Landingpage-veroeffentlichen.bat   # Windows: committen, pushen, Pages-Deploy auslösen
 ├── assets/
 │   ├── css/styles.css             # gesamtes Design inkl. Responsive und Farbvariablen
-│   ├── js/config.js               # API-URL und Kontaktadresse (zentrale Konfiguration)
+│   ├── js/config.js               # API-URL, Kontaktadresse, Besucherzählung (zentrale Konfiguration)
 │   ├── js/i18n.js                 # Sprachumschaltung Deutsch/Englisch inkl. Übersetzungen
 │   ├── js/main.js                 # Navigation, Demo, Kontaktformular, Animationen
 │   ├── js/legal.js                # lädt Impressum/Datenschutz aus der Django-API
@@ -36,8 +36,10 @@ landingpage/
 └── .github/workflows/deploy-pages.yml   # automatisches Deployment auf GitHub Pages
 ```
 
-Es werden **keine externen Dienste** geladen: keine CDN-Schriftarten, kein Analytics,
-keine Cookies. Die Seite funktioniert vollständig offline.
+Es werden **keine externen Dienste** geladen: keine CDN-Schriftarten, kein
+Werbe-Tracking, keine Cookies. Die Seite funktioniert vollständig offline. Eine
+cookielose Besucherzählung über GoatCounter ist vorbereitet, aber standardmäßig
+**aus** (siehe „Besucherzählung" weiter unten).
 
 ---
 
@@ -85,6 +87,7 @@ npx serve .
 | Texte, Abschnitte, Reihenfolge | `index.html` |
 | Farben, Abstände, Typografie | `assets/css/styles.css` – Variablen am Anfang unter `:root` |
 | Kontakt-E-Mail-Adresse | `assets/js/config.js` → `contactEmail` |
+| Besucherzählung ein-/ausschalten | `assets/js/config.js` → `goatcounterCode` (leer = aus) |
 | Texte in Englisch/Deutsch | `assets/js/i18n.js` → `MESSAGES` (siehe unten) |
 | Auswahlliste im Anfrageformular | `index.html` → `select#topic` (Optionen ergänzen/ändern) |
 | Impressum & Datenschutz | Django-Admin (PostgreSQL) – siehe unten; die HTML-Dateien enthalten nur die statische Ersatzfassung |
@@ -232,6 +235,62 @@ umzustellen.
 
 ---
 
+## Besucherzählung (wie oft wurde die Seite aufgerufen?)
+
+**GitHub selbst liefert keine Besucherzahlen für die Website.** Unter
+*Repository → Insights → Traffic* sieht man nur Aufrufe der Repository-Seite
+(letzte 14 Tage, aggregiert); GitHub Pages führt keine Access-Logs und liefert
+keine IP-Adressen. **Wer** eine Seite aufgerufen hat, ist damit nicht
+feststellbar – und ohne Einwilligung auch rechtlich nicht zulässig.
+**Wie oft** die Seite aufgerufen wurde, lässt sich dagegen messen.
+
+Dafür ist ein cookieloser Zähler vorbereitet:
+[GoatCounter](https://www.goatcounter.com) – kostenlos (spendenfinanziert) oder
+selbst gehostet, keine Cookies, keine Nutzerprofile, ~3,5 kB, kein
+Consent-Banner nötig.
+
+### Aktivieren
+
+1. Auf <https://www.goatcounter.com/signup> ein Konto anlegen. Der dort gewählte
+   „Code" ist Teil der Adresse, z. B. `excelai-hub` →
+   `https://excelai-hub.goatcounter.com`.
+2. In `assets/js/config.js` eintragen:
+
+   ```js
+   goatcounterCode: "excelai-hub"
+   ```
+
+3. Veröffentlichen (`Landingpage-veroeffentlichen.bat`).
+4. Nach wenigen Sekunden zeigt das GoatCounter-Dashboard: Aufrufe pro Tag,
+   eindeutige Besucher (Tages-Hash, ohne Cookies), Herkunft/Referrer, Land,
+   Sprache, Browser und Gerätegröße.
+
+Ohne Eintrag bleibt die Zählung aus – es wird **kein** externes Skript geladen.
+Lokal (`localhost`, `127.0.0.1`) und beim Öffnen per Doppelklick (`file://`)
+zählt nichts mit.
+
+### Datenschutz nachziehen
+
+Die Zählung ist nur solange datenschutzrechtlich unproblematisch, wie sie auch
+in der Datenschutzerklärung steht. Aktuell (Stand: Zählung aus) steht in
+`datenschutz.html` Abschnitt 2 korrekt, dass keine Analyse-Dienste genutzt
+werden. **Sobald `goatcounterCode` gesetzt ist**, dort ergänzen – z. B.:
+
+> Zur Ermittlung der Seitenaufrufe nutzen wir GoatCounter, einen
+> datenschutzfreundlichen Analysedienst. GoatCounter setzt keine Cookies, legt
+> keine Nutzerprofile an und speichert keine IP-Adressen in personenbezogener
+> Form. Erfasst werden Seitenaufrufe, Herkunftsseite, Land, Sprache sowie
+> Browser- und Geräteart in aggregierter Form.
+> Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an
+> einer anonymen Reichweitenmessung). Weitere Informationen:
+> <https://www.goatcounter.com/privacy>.
+
+Der Satz „keine Cookies" bleibt richtig, „keine Analyse-Dienste" nicht mehr.
+Impressum/Datenschutz im Django-Admin (Tabelle *Rechtstexte*) entsprechend
+mitpflegen, sobald `legalApiUrl` gesetzt ist.
+
+---
+
 ## Vor dem Livegang prüfen
 
 - [ ] Unternehmensdaten im Django-Admin vollständig ausfüllen
@@ -244,6 +303,7 @@ umzustellen.
 - [ ] Beide Sprachen prüfen (EN/DE): Texte, Demo-Antworten, Formular, Seitentitel
 - [ ] Sprachwechsel neuladen: gewählte Sprache muss erhalten bleiben
 - [ ] Links im Footer und die Sprungmarken testen
+- [ ] Besucherzählung entschieden: `goatcounterCode` gesetzt (dann Datenschutz ergänzt) oder bewusst leer
 
 ---
 

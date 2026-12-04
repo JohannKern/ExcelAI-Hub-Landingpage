@@ -637,6 +637,24 @@
   }
 
   /* ---------------------------------------------------------
+     Besucherzählung (optional, cookielos)
+     Der GoatCounter-Code steht in assets/js/config.js. Ohne Eintrag wird
+     kein externes Skript geladen; lokal und in Dateien zählt nichts mit.
+     --------------------------------------------------------- */
+  function initAnalytics() {
+    var code = String(CONFIG.goatcounterCode || "").replace(/[^a-z0-9-]/gi, "");
+    if (!code) return;
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return;
+
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    document.head.appendChild(script);
+  }
+
+  /* ---------------------------------------------------------
      Start
      --------------------------------------------------------- */
   function init() {
@@ -647,6 +665,7 @@
     initContactLinks();
     initYear();
     initReveal();
+    initAnalytics();
 
     if (I18N) {
       I18N.onChange(function () {
