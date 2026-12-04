@@ -53,7 +53,7 @@
 
       "hero.eyebrow": "KI-Lösungen als Service",
       "hero.title": "Bringen Sie Ihr Unternehmen mit KI <span class=\"grad\">auf das nächste Level</span><br /> – unkompliziert, individuell und ohne Risiko!",
-      "hero.lead": "ExcelAI Hub verbindet Ihre Excel-Dateien, Word-Dokumente und Daten aus anderen Unternehmensanwendungen mit künstlicher Intelligenz. Wir bauen daraus eine Lösung für genau Ihre Aufgabe – als kostengünstigen SaaS-Dienst, den wir betreiben und mit Ihnen Schritt für Schritt erweitern. Sie brauchen weder eigene KI-Fachkräfte noch eine hohe Anfangsinvestition.",
+      "hero.lead": "ExcelAI Hub verbindet Ihre Excel-Dateien, Word-Dokumente und Daten aus anderen Unternehmensanwendungen mit künstlicher Intelligenz. Wir bauen daraus eine Lösung für genau Ihre Aufgabe – als kostenlosen SaaS-Dienst, den wir betreiben und mit Ihnen Schritt für Schritt erweitern. Sie brauchen weder eigene KI-Fachkräfte noch eine hohe Anfangsinvestition.",
       "hero.ctaPrimary": "Kostenlos testen",
       "hero.ctaSecondary": "Live-Demo ausprobieren",
       "hero.fact1": "Kostenlos & unverbindlich",
@@ -411,7 +411,7 @@
 
       "hero.eyebrow": "AI solutions as a service",
       "hero.title": "Take your company <span class=\"grad\">to the next level</span> with AI<br /> – straightforward, tailored and without risk!",
-      "hero.lead": "ExcelAI Hub connects your Excel files, Word documents and data from other business applications with artificial intelligence. We turn that into a solution built for your exact task – as a low-cost SaaS service that we run and extend with you step by step. You need neither in-house AI specialists nor a large upfront investment.",
+      "hero.lead": "ExcelAI Hub connects your Excel files, Word documents and data from other business applications with artificial intelligence. We turn that into a solution built for your exact task – as a free SaaS service that we run and extend with you step by step. You need neither in-house AI specialists nor a large upfront investment.",
       "hero.ctaPrimary": "Try it free",
       "hero.ctaSecondary": "Try the live demo",
       "hero.fact1": "Free & no obligation",
