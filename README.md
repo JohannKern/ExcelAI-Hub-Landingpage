@@ -94,10 +94,12 @@ npx serve .
 
 ### Design in Kürze
 
-- Farben und Rundungen werden über CSS-Variablen in `:root` gesteuert
-  (`--accent`, `--ink`, `--paper`, `--radius` …).
-- Abschnitte wechseln zwischen dunkel (`.section-dark`) und hell (`.section`,
-  `.section-tinted`).
+- Farben und Rundungen werden über CSS-Variablen gesteuert: global in `:root`
+  (`--accent`, `--ink`, `--radius` …), die Inhaltsflächen zusätzlich lokal in `.section`.
+- Die Landingpage ist durchgehend dunkel. `.section` liegt nur dezent über dem
+  Seitenhintergrund, `.section-tinted` setzt einen Hauch heller ab, `.section-dark`
+  ist der dunkelste Ton für Demo und Kontakt. Die Rechtsseiten
+  (`datenschutz.html`, `impressum.html`) bleiben bewusst hell.
 - Die Seite ist mobile-first getestet; Umbruchpunkte liegen bei 1080, 960, 900 und 680 px.
 - Animationen respektieren `prefers-reduced-motion`.
 
