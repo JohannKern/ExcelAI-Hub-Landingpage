@@ -298,7 +298,7 @@ mitpflegen, sobald `legalApiUrl` gesetzt ist.
 - [ ] Impressum und Datenschutz im Admin gegenlesen und freigeben
 - [ ] `legalApiUrl` in `assets/js/config.js` auf die öffentliche HTTPS-Adresse setzen
 - [ ] `contactEmail` in `assets/js/config.js` auf die echte Adresse setzen
-- [ ] Preise und Leistungsumfang fachlich freigeben (inkl. Nutzerlimits 3 / 15 / individuell)
+- [ ] Preise und Leistungsumfang fachlich freigeben (inkl. Nutzerlimits 1 / 5 / individuell)
 - [ ] Seite einmal auf dem Smartphone prüfen (Navigation, Formular, Demo)
 - [ ] Beide Sprachen prüfen (EN/DE): Texte, Demo-Antworten, Formular, Seitentitel
 - [ ] Sprachwechsel neuladen: gewählte Sprache muss erhalten bleiben
